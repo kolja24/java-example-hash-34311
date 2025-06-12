@@ -1,0 +1,1 @@
+# GOST 34.311-95 hash compute example

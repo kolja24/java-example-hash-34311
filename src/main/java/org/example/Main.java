@@ -1,5 +1,6 @@
 package org.example;
 
+import org.bouncycastle.crypto.digests.DSTU7564Digest;
 import org.bouncycastle.crypto.digests.GOST3411Digest;
 import org.bouncycastle.util.encoders.Hex;
 
@@ -30,6 +31,20 @@ public class Main {
         System.out.println(hashHex);
 
         if (hashHex.equals(hashActual)) {
+            System.out.println("Hashes are equal");
+        }
+
+        String dstu7564HashActual = "de50349d679c55142b182df0145d0b6ef6ef9879fb79b23d5d598ceb2e50643a";
+        byte[] dstu7564Hash = new byte[32];
+
+        DSTU7564Digest dstu7564Digest = new DSTU7564Digest(256);
+        dstu7564Digest.update(dateBytes, 0, dateBytes.length);
+        dstu7564Digest.doFinal(dstu7564Hash, 0);
+
+        String dstu7564HashHex = Hex.toHexString(dstu7564Hash);
+        System.out.println("DSTU7564: " + dstu7564HashHex);
+
+        if (dstu7564HashHex.equals(dstu7564HashActual)) {
             System.out.println("Hashes are equal");
         }
     }
